@@ -53,6 +53,7 @@ class ControllerCheckoutSozlesme extends Controller {
 			'column_price',
 			'column_total',
 			'entry_name',
+			'entry_company_number',
 			'entry_owner',
 			'entry_address',
 			'entry_email',
@@ -77,6 +78,11 @@ class ControllerCheckoutSozlesme extends Controller {
 		$data['config_email'] = $this->config->get('config_email');
 		$data['config_telephone'] = $this->config->get('config_telephone');
 		$data['config_fax'] = $this->config->get('config_fax');
+
+		$prefix = $this->isVersion3() ? 'module_sozlesme' : 'sozlesme';
+
+		$data['company_number'] = $this->config->get($prefix . '_company_number');
+		$data['return_carrier'] = $this->config->get($prefix . '_return_carrier');
 
 		// Alıcı
 		$data = array_merge($data, $this->getCustomer());

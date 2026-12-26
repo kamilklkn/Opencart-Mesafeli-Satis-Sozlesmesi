@@ -44,6 +44,20 @@
               </select>
             </div>
           </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-company-number"><?php echo $entry_company_number; ?></label>
+            <div class="col-sm-10">
+              <input type="text" name="<?php echo $prefix; ?>_company_number" value="<?php echo $company_number; ?>" id="input-company-number" class="form-control" />
+              <span class="help-block"><?php echo $help_company_number; ?></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-return-carrier"><?php echo $entry_return_carrier; ?></label>
+            <div class="col-sm-10">
+              <input type="text" name="<?php echo $prefix; ?>_return_carrier" value="<?php echo $return_carrier; ?>" id="input-return-carrier" class="form-control" />
+              <span class="help-block"><?php echo $help_return_carrier; ?></span>
+            </div>
+          </div>
         </form>
       </div>
     </div>

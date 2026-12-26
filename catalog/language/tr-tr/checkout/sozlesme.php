@@ -13,6 +13,7 @@ $_['text_sozlesme_modal']        = '<a href="%s" class="agree"><b>Mesafeli Satı
 $_['text_sozlesme_inline']       = 'Mesafeli Satış Sözleşmesi\'ni okudum ve kabul ediyorum.';
 
 $_['entry_name']                = "Firma:";
+$_['entry_company_number']      = "MERSİS / Vergi No:";
 $_['entry_owner']               = "Yetkili/Sahibi:";
 $_['entry_address']             = "Adresi:";
 $_['entry_email']               = "E-Posta:";
