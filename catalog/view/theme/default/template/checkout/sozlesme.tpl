@@ -1,7 +1,3 @@
-<?php  
-if (!isset($redirect)) { 
-	//echo "<pre>"; print_r($data); echo "</pre>"; exit;
-?>
 <div style="background:#f1f1f1;width:95%;padding:10px;margin-left:auto;margin-right:auto;font-family:'Source Sans Pro',sans-serif;font-size:12pt;font-weight:300;">
 
 	<div>
@@ -28,7 +24,7 @@ if (!isset($redirect)) {
 						<span style="font-weight:400"><b><?php echo $entry_address; ?></b></span> <?php echo $config_address; ?><br />
 						<span style="font-weight:400"><b><?php echo $entry_email; ?></b></span> <?php echo $config_email; ?><br />
 						<span style="font-weight:400"><b><?php echo $entry_telephone; ?></b></span> <?php echo $config_telephone; ?><br />
-						<?php if (!empty($config_fax)) { ?><span style="font-weight:400"><b><?php echo $entry_fax; ?></b></span> <?php echo $config_fax; ?><br /><?php } ?>
+						<?php if ($config_fax) { ?><span style="font-weight:400"><b><?php echo $entry_fax; ?></b></span> <?php echo $config_fax; ?><br /><?php } ?>
 					</div>
 				</td>
 			</tr>
@@ -36,30 +32,13 @@ if (!isset($redirect)) {
 				<td width="100%">
 					<strong>1.2. ALICI</strong> (sözleşmede bundan sonra "ALICI" olarak anılacaktır)<br />
 					<div class="left">
-						<span style="font-weight:400"><b><?php echo $customer_name_surname; ?></b></span> <?php echo $firstname . " " . $lastname; ?><br />
-						<?php if (!empty($company)) { ?><span style="font-weight:400"><b><?php echo $customer_company; ?></b></span> <?php echo $company; ?><br /><?php } ?>
-						<span style="font-weight:400"><b><?php echo $customer_address; ?></b></span> <?php echo $payment_address_1 ." ". $shipping_address_2 . "<br /> " . $payment_postcode. " ". $payment_city . "/" . $payment_country; ?><br />
+						<span style="font-weight:400"><b><?php echo $customer_name_surname; ?></b></span> <?php echo $firstname; ?> <?php echo $lastname; ?><br />
+						<?php if ($payment_company) { ?><span style="font-weight:400"><b><?php echo $customer_company; ?></b></span> <?php echo $payment_company; ?><br /><?php } ?>
+						<span style="font-weight:400"><b><?php echo $customer_address; ?></b></span> <?php echo $payment_address_1; ?> <?php echo $payment_address_2; ?><br /><?php echo $payment_postcode; ?> <?php echo $payment_city; ?>/<?php echo $payment_zone; ?>/<?php echo $payment_country; ?><br />
 						<span style="font-weight:400"><b><?php echo $customer_telephone;?></b></span> <?php echo $telephone; ?><br />
 						<span style="font-weight:400"><b><?php echo $customer_email; ?></b></span> <?php echo $email; ?>  <br />  
 						<div class="ipaddress">
-							<?php 
-							function getRealIpAddr() {
-								if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
-								{
-								  $ip=$_SERVER['HTTP_CLIENT_IP'];
-								}
-								elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
-								{
-								  $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
-								}
-								else
-								{
-								  $ip=$_SERVER['REMOTE_ADDR'];
-								}
-								return $ip;
-							} 
-							echo "<span style=\"font-weight:400\"><b>".$customer_ip."</b></span> ".getRealIpAddr();
-							?>
+							<span style="font-weight:400"><b><?php echo $customer_ip; ?></b></span> <?php echo $ip; ?>
 						</div>
 					</div>
 				</td>
@@ -113,7 +92,6 @@ if (!isset($redirect)) {
 				<br />4.2. Listelenen ve sitede ilan edilen fiyatlar satış fiyatıdır. İlan edilen fiyatlar ve vaatler güncelleme yapılana ve değiştirilene kadar geçerlidir. Süreli olarak ilan edilen fiyatlar ise belirtilen süre sonuna kadar geçerlidir.
 				<br />4.3. Sözleşme konusu mal veya hizmetin adı, adeti, KDV dahil satış fiyatı, ödeme şekli ve temel nitelikleri aşağıda gösterilmiştir.
 			</p>
-			<form action="<?php echo $action; ?>" method="post" enctype="multipart/form-data">
 				<div class="table-responsive" style="padding-right:10px;">
 					<table class="table table-bordered">
 					<thead>
@@ -130,12 +108,9 @@ if (!isset($redirect)) {
 					  <?php foreach ($products as $product) { ?>
 					  <tr>
 						<td class="text-center"><?php if ($product['thumb']) { ?>
-						  <a href="<?php echo $product['href']; ?>"><img src="<?php echo $product['thumb']; ?>" alt="<?php echo $product['name']; ?>" title="<?php echo $product['name']; ?>" class="img-thumbnail" /></a>
+						  <a href="<?php echo $product['href']; ?>" target="_blank"><img src="<?php echo $product['thumb']; ?>" alt="<?php echo $product['name']; ?>" title="<?php echo $product['name']; ?>" class="img-thumbnail" /></a>
 						  <?php } ?></td>
-						<td class="text-left"><a href="<?php echo $product['href']; ?>"><?php echo $product['name']; ?></a>
-						  <?php if (!$product['stock']) { ?>
-						  <span class="text-danger">***</span>
-						  <?php } ?>
+						<td class="text-left"><a href="<?php echo $product['href']; ?>" target="_blank"><?php echo $product['name']; ?></a>
 						  <?php if ($product['option']) { ?>
 						  <?php foreach ($product['option'] as $option) { ?>
 						  <br />
@@ -148,13 +123,10 @@ if (!isset($redirect)) {
 						  <?php } ?>
 						  <?php if ($product['recurring']) { ?>
 						  <br />
-						  <span class="label label-info"><?php echo $text_recurring_item; ?></span> <small><?php echo $product['recurring']; ?></small>
+						  <small><?php echo $product['recurring']; ?></small>
 						  <?php } ?></td>
 						<td class="text-left"><?php echo $product['model']; ?></td>
-						<td class="text-left"><div class="input-group btn-block" style="max-width: 200px;">
-						<span><?php echo $product['quantity']; ?></span>
-						   
-						   </div></td>
+						<td class="text-left"><?php echo $product['quantity']; ?></td>
 						<td class="text-right"><?php echo $product['price']; ?></td>
 						<td class="text-right"><?php echo $product['total']; ?></td>
 					  </tr>
@@ -164,11 +136,7 @@ if (!isset($redirect)) {
 						<td></td>
 						<td class="text-left"><?php echo $voucher['description']; ?></td>
 						<td class="text-left"></td>
-						<td class="text-left"><div class="input-group btn-block" style="max-width: 200px;">
-							<input type="text" name="" value="1" size="1" disabled="disabled" class="form-control" />
-							<span class="input-group-btn">
-							<button type="button" data-toggle="tooltip" title="<?php echo $button_remove; ?>" class="btn btn-danger" onclick="voucher.remove('<?php echo $voucher['key']; ?>');"><i class="fa fa-times-circle"></i></button>
-							</span></div></td>
+						<td class="text-left">1</td>
 						<td class="text-right"><?php echo $voucher['amount']; ?></td>
 						<td class="text-right"><?php echo $voucher['amount']; ?></td>
 					  </tr>
@@ -176,7 +144,6 @@ if (!isset($redirect)) {
 					</tbody>
 					</table>
 				</div>
-			</form>
 			<div class="row" style="padding-top:0;padding-right:10px;">
 				<div class="col-sm-7 col-sm-offset-5" style="padding-top:0;">
 					<table class="table table-bordered">
@@ -196,16 +163,16 @@ if (!isset($redirect)) {
 		<div class="clr5">
 			<p>5.1. Fatura Bilgileri:</p>
 			<div class="left" style="padding-left:20px;padding-bottom:5px;">
-				<span style="font-weight:400"><b><?php echo $customer_name_surname; ?></b></span> <?php echo $payment_firstname . " " . $payment_lastname; ?><br />
-				<?php if (!empty($payment_company)) { ?><span style="font-weight:400"><b><?php echo $customer_company; ?></b></span> <?php echo $payment_company; ?><br /><?php } ?>
-				<span style="font-weight:400"><b><?php echo $customer_address; ?></b></span> <?php echo $payment_address_1 ." ". $payment_address_2 . "<br />" . $payment_postcode. " ". $payment_city . "/". $payment_zone . "/" . $payment_country; ?><br />
+				<span style="font-weight:400"><b><?php echo $customer_name_surname; ?></b></span> <?php echo $payment_firstname; ?> <?php echo $payment_lastname; ?><br />
+				<?php if ($payment_company) { ?><span style="font-weight:400"><b><?php echo $customer_company; ?></b></span> <?php echo $payment_company; ?><br /><?php } ?>
+				<span style="font-weight:400"><b><?php echo $customer_address; ?></b></span> <?php echo $payment_address_1; ?> <?php echo $payment_address_2; ?><br /><?php echo $payment_postcode; ?> <?php echo $payment_city; ?>/<?php echo $payment_zone; ?>/<?php echo $payment_country; ?><br />
 				<span style="font-weight:400"><b><?php echo $customer_telephone; ?></b></span> <?php echo $telephone; ?><br />
 			</div>
 			<p>5.2. Teslimat Bilgileri:</p>
 			<div class="left" style="padding-left:20px;padding-bottom:5px;">
-				<span style="font-weight:400"><b><?php echo $customer_name_surname; ?></span> <?php echo $shipping_firstname . " " . $payment_lastname; ?><br />
-				<?php if (!empty($payment_company)) { ?><span style="font-weight:400"><b><?php echo $customer_company; ?></b></span> <?php echo $payment_company; ?><br /><?php } ?>
-				<span style="font-weight:400"><b><?php echo $customer_address; ?></b></span> <?php echo $shipping_address_1 ." ". $shipping_address_2 . "<br />" . $shipping_postcode. " ". $shipping_city . "/". $shipping_zone . "/" . $shipping_country; ?><br />
+				<span style="font-weight:400"><b><?php echo $customer_name_surname; ?></b></span> <?php echo $shipping_firstname; ?> <?php echo $shipping_lastname; ?><br />
+				<?php if ($shipping_company) { ?><span style="font-weight:400"><b><?php echo $customer_company; ?></b></span> <?php echo $shipping_company; ?><br /><?php } ?>
+				<span style="font-weight:400"><b><?php echo $customer_address; ?></b></span> <?php echo $shipping_address_1; ?> <?php echo $shipping_address_2; ?><br /><?php echo $shipping_postcode; ?> <?php echo $shipping_city; ?>/<?php echo $shipping_zone; ?>/<?php echo $shipping_country; ?><br />
 				<span style="font-weight:400"><b><?php echo $customer_telephone; ?></b></span> <?php echo $telephone; ?><br />
 			</div>			
 		</div>
@@ -327,7 +294,7 @@ if (!isset($redirect)) {
 				</tr>
 				<tr height="25">
 					<td width="25%"><strong>TARİH</strong></td>
-					<td width="75%"><strong>:</strong> <?php echo date("d/m/Y"); ?></td>
+					<td width="75%"><strong>:</strong> <?php echo $date; ?></td>
 				</tr>
 				<tr height="10">
 					<td width="100%" colspan="2">&nbsp;</td>
@@ -336,13 +303,4 @@ if (!isset($redirect)) {
 		</div>
 		
 	</div>
-</div>	
-<?php 
-} 
-else { ?>
-<script type="text/javascript"><!--
-location = '<?php echo $redirect; ?>';
-//--></script> 
-<?php 
-} 
-?>
+</div>

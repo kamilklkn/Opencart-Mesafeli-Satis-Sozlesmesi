@@ -5,10 +5,12 @@ $_['column_image']              = 'Image';
 // Text
 $_['column_name']               = 'Product';
 $_['column_model']              = 'Product Code';
-$_['column_quantity']           = 'Price';
+$_['column_quantity']           = 'Quantity';
 $_['column_price']              = 'Unit price';
 $_['column_total']              = 'Total Price';
 $_['text_points']               = 'Reward Points: %s';
+$_['text_sozlesme_modal']        = 'I have read and agree to the <a href="%s" class="agree"><b>Distance Sales Agreement</b></a>';
+$_['text_sozlesme_inline']       = 'I have read and agree to the Distance Sales Agreement';
 
 $_['entry_name']                = "Company:";
 $_['entry_owner']               = "Administrator / Owner";
@@ -23,4 +25,4 @@ $_['customer_address']          = "Address:";
 $_['customer_email']            = "E-mail:";
 $_['customer_telephone']        = "Telephone:";
 $_['customer_company']          = "Company:";
-$_['customer_ip']               = "IP Address::";
+$_['customer_ip']               = "IP Address:";
