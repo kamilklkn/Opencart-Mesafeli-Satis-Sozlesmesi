@@ -38,7 +38,11 @@ class ControllerExtensionModuleSozlesme extends Controller {
 			'text_inline',
 			'entry_status',
 			'entry_display',
+			'entry_company_number',
+			'entry_return_carrier',
 			'help_status',
+			'help_company_number',
+			'help_return_carrier',
 			'button_save',
 			'button_cancel'
 		);
@@ -68,7 +72,7 @@ class ControllerExtensionModuleSozlesme extends Controller {
 		$data['cancel'] = $cancel;
 		$data['prefix'] = $prefix;
 
-		foreach (array('status', 'display') as $key) {
+		foreach (array('status', 'display', 'company_number', 'return_carrier') as $key) {
 			if (isset($this->request->post[$prefix . '_' . $key])) {
 				$data[$key] = $this->request->post[$prefix . '_' . $key];
 			} else {

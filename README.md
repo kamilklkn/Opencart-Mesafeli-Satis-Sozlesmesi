@@ -23,8 +23,10 @@ Tüketici kanunu gereği "Mesafeli Satış Sözleşmesinin" online satış yapı
 ## Kurulumu
 1. **admin** ve **catalog** klasörlerini sitenizin kök dizinine yükleyiniz. Sözleşme şablonu kendi temanızda yoksa **default** temadan okunur, klasör adını değiştirmeniz gerekmez. (Şablonu özelleştirmek isterseniz kendi temanızın *template/checkout* klasörüne kopyalayın: Opencart 3 için *sozlesme.twig*, Opencart 2.3 için *sozlesme.tpl*.)
 2. Yönetici panelinde **Eklentiler > Modüller** bölümünden **Mesafeli Satış Sözleşmesi** modülünü kurun.
-3. Modülü düzenleyip **Durum** alanını açın ve **Gösterim Şekli** olarak *Popup (modal) içinde* ya da *Sayfa içinde açık* seçin.
+3. Modülü düzenleyip **Durum** alanını açın ve **Gösterim Şekli** olarak *Popup (modal) içinde* ya da *Sayfa içinde açık* seçin. **MERSİS / Vergi No** ve **İade Kargo Firması** alanlarını doldurun, bu bilgiler sözleşmede yer alır.
 4. **Sistem > Ayarlar > Mağaza > Seçenekler** bölümünde **Ödeme Koşulları** için bir bilgi sayfası seçili olmalıdır. Seçili değilse Opencart onay kutusunu göstermez.
+
+> Sözleşme metni Aralık 2026'daki mevzuata göre hazırlanmış genel bir şablondur, hukuki danışmanlık yerine geçmez. Yayına almadan önce bir avukata kontrol ettirin. 10. maddedeki parasal sınır her yıl değişir.
 
 ### Quick Checkout
 Quick Checkout kendi ödeme sayfasını kullandığı için modüldeki gösterim ayarından etkilenmez, sözleşme popup içinde açılır. Bunun için aşağıdaki değişikliği elle yapın.

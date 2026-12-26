@@ -13,6 +13,7 @@ $_['text_sozlesme_modal']        = 'I have read and agree to the <a href="%s" cl
 $_['text_sozlesme_inline']       = 'I have read and agree to the Distance Sales Agreement';
 
 $_['entry_name']                = "Company:";
+$_['entry_company_number']      = "MERSIS / Tax No:";
 $_['entry_owner']               = "Administrator / Owner";
 $_['entry_address']             = "Address:";
 $_['entry_email']               = "E-mail:";
